@@ -548,3 +548,12 @@ body{font-size:16px}
   .approach-card,.project-gallery-button img{transition:none}
   .approach-card:hover{transform:none}
 }
+
+@media(max-width:420px){
+  .skill-card p{font-size:12px;min-height:78px}
+  .skill-tags span{font-size:9px}
+  .project-description{font-size:13px}
+  .education-item h3{font-size:12px}
+  .education-item p{font-size:10px}
+  .project-link{font-size:12px}
+}
