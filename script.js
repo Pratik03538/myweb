@@ -156,8 +156,17 @@
     image.addEventListener('error', () => {
       if (image.dataset.fallbackApplied) return;
       image.dataset.fallbackApplied = 'true';
-      image.src = image.dataset.fallbackSrc;
-      image.closest('button')?.classList.add('is-fallback');
+      const fallback = image.dataset.fallbackSrc;
+      image.src = fallback;
+      const trigger = image.closest('button[data-lightbox-src]');
+      if (trigger) {
+        trigger.dataset.lightboxSrc = fallback;
+        trigger.dataset.lightboxCaption = 'Illustrative project artwork — repository screenshot could not be loaded';
+        trigger.setAttribute('aria-label', 'Expand illustrative project artwork');
+        const label = trigger.querySelector('.art-label') || trigger.querySelector('span');
+        if (label) label.textContent = 'ILLUSTRATIVE PROJECT ARTWORK';
+        trigger.classList.add('is-fallback');
+      }
     }, { once: true });
   });
   document.addEventListener('click', event => {
