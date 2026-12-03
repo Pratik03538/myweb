@@ -147,4 +147,31 @@
     }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
     observedSections.forEach(section => activeObserver.observe(section));
   }
+
+  // Accessible project screenshot lightbox and local fallback artwork.
+  const lightbox = document.querySelector('#project-lightbox');
+  const lightboxImage = document.querySelector('#lightbox-image');
+  const lightboxCaption = document.querySelector('#lightbox-caption');
+  document.querySelectorAll('img[data-fallback-src]').forEach(image => {
+    image.addEventListener('error', () => {
+      if (image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = 'true';
+      image.src = image.dataset.fallbackSrc;
+      image.closest('button')?.classList.add('is-fallback');
+    }, { once: true });
+  });
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-lightbox-src]');
+    if (trigger && lightbox && lightboxImage) {
+      lightboxImage.src = trigger.dataset.lightboxSrc;
+      lightboxImage.alt = trigger.querySelector('img')?.alt || trigger.getAttribute('aria-label') || 'Project screenshot';
+      if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.lightboxCaption || '';
+      if (typeof lightbox.showModal === 'function') lightbox.showModal();
+      return;
+    }
+    if (event.target.closest('.lightbox-close') && lightbox?.open) lightbox.close();
+  });
+  lightbox?.addEventListener('click', event => {
+    if (event.target === lightbox) lightbox.close();
+  });
 })();

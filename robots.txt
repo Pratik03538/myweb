@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://pratik03538.github.io/myweb/sitemap.xml

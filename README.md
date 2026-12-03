@@ -40,3 +40,14 @@ Open <http://127.0.0.1:8000>.
 Education, experience, certifications, contact details and project descriptions are grounded in the supplied résumé. Project cards link to the matching GitHub repositories. AI/vector visuals are concept artwork, not screenshots of the actual applications.
 
 Review personal contact details before changing repository visibility.
+
+## Portfolio improvements
+
+- Accessible responsive navigation, scroll reveals and reduced-motion handling
+- Project cards with repository screenshots, keyboard-accessible image previews and expandable technical highlights
+- Résumé page with browser print and direct PDF download
+- Search/social metadata, canonical URL, Person structured data and sitemap
+
+## Content accuracy
+
+Project summaries are based on the résumé and the linked public project repositories. The project gallery uses screenshots published in those repository READMEs. No live demo URLs or performance metrics are claimed unless they are independently available and verified.
