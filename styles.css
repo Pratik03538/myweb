@@ -401,3 +401,38 @@ h2{font-size:clamp(46px,5.5vw,70px);line-height:1.08}
   .hero-image-frame,.hero-image-frame img,.floating-note,.hero-orb,.visual-decoration{animation:none!important}
   .reveal,.reveal.is-visible,.js-motion .motion-item,.js-motion .motion-item:not(.is-inview){opacity:1;transform:none;filter:none}
 }
+
+
+
+/* Explicit entrance keyframes: visible motion when sections enter the viewport. */
+@keyframes polishedEntrance{
+  0%{opacity:0;translate:0 28px;filter:blur(7px)}
+  72%{opacity:1;translate:0 -2px;filter:blur(0)}
+  100%{opacity:1;translate:0 0;filter:blur(0)}
+}
+@keyframes heroCopyEntrance{
+  0%{opacity:0;translate:0 22px;filter:blur(6px)}
+  100%{opacity:1;translate:0 0;filter:blur(0)}
+}
+.reveal.is-visible{animation:heroCopyEntrance .9s cubic-bezier(.2,.75,.2,1) both}
+.reveal-delay.is-visible{animation-delay:.14s}
+.reveal-delay-2.is-visible{animation-delay:.24s}
+.reveal-delay-3.is-visible{animation-delay:.34s}
+.motion-item.is-inview{animation:polishedEntrance .88s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--item-delay,0ms)}
+.hero-copy.reveal.is-visible{animation-duration:1s}
+.hero-visual.reveal.is-visible{animation-delay:.16s}
+.skill-card.motion-item.is-inview,.project-card.motion-item.is-inview{animation-duration:.95s}
+.education-item.motion-item.is-inview,.cert-item.motion-item.is-inview{animation-duration:.78s}
+.stat.motion-item.is-inview{animation-duration:.7s}
+.hero-image-frame{will-change:transform}
+.hero-image-frame img{will-change:transform}
+.floating-note{will-change:transform}
+@media(max-width:760px){
+  .hero-image-frame{animation-duration:10s}
+  .floating-note{animation-duration:7.5s}
+  .reveal.is-visible,.motion-item.is-inview{animation-duration:.72s}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal.is-visible,.motion-item.is-inview{animation:none!important}
+  .hero-image-frame,.hero-image-frame img,.floating-note{will-change:auto}
+}
