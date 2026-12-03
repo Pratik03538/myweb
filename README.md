@@ -1,6 +1,6 @@
 # Pratik Sarkate — Portfolio
 
-Responsive luxury-themed portfolio with semantic HTML, modern CSS, vanilla JavaScript and custom visuals.
+A responsive, light editorial portfolio built with semantic HTML, CSS and vanilla JavaScript.
 
 ## Run locally
 
@@ -8,14 +8,35 @@ Responsive luxury-themed portfolio with semantic HTML, modern CSS, vanilla JavaS
 python3 -m http.server 8000
 ```
 
-Open http://127.0.0.1:8000.
+Open <http://127.0.0.1:8000>.
 
-## Features
-- Responsive desktop and mobile layout
-- About, expertise, projects, experience, education, certifications and contact sections
-- Resume download, email actions and accessible mobile menu
-- Lightweight static site; no build step or package installation needed
-- Concept visuals are supplied as artwork, not application screenshots
+## Included sections
 
-## Deployment
-Can be hosted on GitHub Pages, Cloudflare Pages, Netlify or any static web server. Review personal contact details and the résumé before making the repository public.
+- Introduction and professional focus
+- About and core skills
+- Three featured projects with direct GitHub links
+- Professional experience
+- Education history
+- Certificate links
+- Email, phone, location, personal website and social profiles
+- Print-friendly résumé page
+
+## Stack
+
+- HTML5, CSS3 and vanilla JavaScript
+- Responsive layout, accessible navigation and reduced-motion support
+- Custom SVG project illustrations and AI-generated hero artwork
+- No build tools or runtime dependencies
+
+## GitHub Pages deployment
+
+1. Open repository **Settings → Pages**.
+2. Choose **Deploy from a branch**.
+3. Select branch `main` and folder `/ (root)`.
+4. Save and wait for the Pages deployment to finish.
+
+## Content and artwork notes
+
+Education, experience, certifications, contact details and project descriptions are grounded in the supplied résumé. Project cards link to the matching GitHub repositories. AI/vector visuals are concept artwork, not screenshots of the actual applications.
+
+Review personal contact details before changing repository visibility.
