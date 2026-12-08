@@ -53,6 +53,7 @@
   const motionGroups = [
     '.stats-grid > .stat',
     '.skills-grid > .skill-card',
+    '.approach-grid > .approach-card',
     '.projects-grid > .project-card',
     '.education-list > .education-item',
     '.cert-list > .cert-item'
@@ -149,12 +150,30 @@
     observedSections.forEach(section => activeObserver.observe(section));
   }
 
+  // Local text fallbacks keep technology/social logos tidy if an external icon fails.
+  document.querySelectorAll('.skill-brand-row img, .social-icon img').forEach(image => {
+    const fallbackIcon = () => {
+      if (!image.isConnected || image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = 'true';
+      const alt = (image.alt || image.closest('a')?.getAttribute('aria-label') || 'Technology').trim();
+      const compact = alt.replace(/\s+(profile|logo)$/i, '').split(/[\s-]+/).map(part => part[0]).join('').slice(0, 3).toUpperCase();
+      const fallback = document.createElement('span');
+      fallback.className = 'brand-fallback';
+      fallback.textContent = compact || 'IT';
+      fallback.setAttribute('role', 'img');
+      fallback.setAttribute('aria-label', alt + ' icon');
+      image.replaceWith(fallback);
+    };
+    image.addEventListener('error', fallbackIcon, { once: true });
+    if (image.complete && image.naturalWidth === 0) fallbackIcon();
+  });
+
   // Accessible project screenshot lightbox and local fallback artwork.
   const lightbox = document.querySelector('#project-lightbox');
   const lightboxImage = document.querySelector('#lightbox-image');
   const lightboxCaption = document.querySelector('#lightbox-caption');
   document.querySelectorAll('img[data-fallback-src]').forEach(image => {
-    image.addEventListener('error', () => {
+    const applyFallback = () => {
       if (image.dataset.fallbackApplied) return;
       image.dataset.fallbackApplied = 'true';
       const fallback = image.dataset.fallbackSrc;
@@ -168,7 +187,9 @@
         if (label) label.textContent = 'ILLUSTRATIVE PROJECT ARTWORK';
         trigger.classList.add('is-fallback');
       }
-    }, { once: true });
+    };
+    image.addEventListener('error', applyFallback, { once: true });
+    if (image.complete && image.naturalWidth === 0) applyFallback();
   });
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-lightbox-src]');

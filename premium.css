@@ -308,3 +308,74 @@ body.js-motion .motion-item:not(.is-inview){opacity:0;transform:translateY(16px)
  .reveal,.motion-item,body.js-motion .reveal:not(.motion-item):not(.is-visible),body.js-motion .motion-item:not(.is-inview){opacity:1!important;transform:none!important;filter:none!important}
  .hero-image-frame img{transform:none!important}
 }
+
+
+/* Final consistency and screenshot-driven polish */
+.section{scroll-margin-top:104px}
+.section,.section-pad{scroll-margin-top:104px}
+h2,.hero h1,.project-body h3{text-wrap:balance}
+.section-heading-row{gap:24px}
+.section-heading-row h2{max-width:850px;font-size:clamp(40px,4.45vw,59px);line-height:1.12}
+.approach-section .section-heading-row h2{max-width:810px;font-size:clamp(40px,4.15vw,55px)}
+.approach-grid{position:relative;isolation:isolate;gap:14px}
+.approach-grid:before{content:"";position:absolute;z-index:-1;top:42px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,rgba(48,112,222,0),rgba(48,112,222,.28) 15%,rgba(112,68,221,.28) 85%,rgba(112,68,221,0));pointer-events:none}
+.approach-card{min-height:188px;border-radius:16px;box-shadow:0 8px 24px rgba(35,61,105,.035)}
+.approach-card:hover{box-shadow:0 18px 34px rgba(35,61,105,.09)}
+.approach-number{width:42px;height:42px;border-radius:13px;box-shadow:0 5px 13px rgba(45,94,176,.08)}
+.approach-number .material-symbols-rounded{font-size:22px}
+.skill-brand-row{min-height:32px;flex-wrap:nowrap;gap:9px}
+.skill-brand-row img{flex:none;width:23px;height:23px;object-fit:contain;display:block}
+.brand-fallback{width:23px;height:23px;flex:none;display:inline-grid;place-items:center;border:1px solid #dce6f4;border-radius:7px;color:#3568b8;background:linear-gradient(145deg,#edf4ff,#f4f0ff);font:800 8px/1 var(--mono);letter-spacing:-.04em}
+.social-icon .brand-fallback{width:16px;height:16px;border:0;background:transparent;font-size:7px}
+.project-art{height:auto;aspect-ratio:16/9;min-height:190px;background:linear-gradient(140deg,#e9f1ff,#f5efff)}
+.project-image-button img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.project-card-mobile .project-image-button img{object-fit:cover;object-position:center}
+.project-gallery-button.project-gallery-mobile img{object-fit:cover;object-position:center 24%;background:linear-gradient(135deg,#f3f7fc,#e8eef8)}
+.project-card-mobile .project-gallery-button{background:#edf3fa}
+.project-proof-note{margin-top:16px;padding-top:2px;color:#74839c}
+.skill-card{min-height:290px}
+.skill-card p{min-height:54px}
+.skill-card h3{letter-spacing:-.04em}
+.projects-grid{align-items:stretch}
+.project-body{gap:0}
+.project-details summary{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.project-details summary:after{float:none;flex:none}
+.project-lightbox{overscroll-behavior:contain}
+.project-lightbox figure img{width:auto;height:auto}
+.contact-wrap{gap:8%}
+.contact-details{box-shadow:0 16px 40px rgba(43,73,122,.075)}
+.footer-main{min-height:96px}
+@media(min-width:761px){
+  .hero{min-height:600px}
+  .hero-visual{align-self:center}
+  .hero-copy{max-width:570px}
+  .hero-description{max-width:520px}
+  .projects-grid{gap:18px}
+  .project-body{padding:19px 19px 20px}
+}
+@media(max-width:1120px){
+  .approach-grid:before{left:12%;right:12%}
+  .section-heading-row h2,.approach-section .section-heading-row h2{font-size:clamp(39px,5vw,53px)}
+}
+@media(max-width:760px){
+  .section,.section-pad{scroll-margin-top:82px}
+  .section-heading-row{gap:12px}
+  .section-heading-row h2,.approach-section .section-heading-row h2{font-size:clamp(37px,8.6vw,49px);line-height:1.12}
+  .approach-grid:before{top:36px;left:10%;right:10%}
+  .approach-card{min-height:172px}
+  .project-art{min-height:0;aspect-ratio:16/9}
+  .project-gallery-button.project-gallery-mobile img{object-position:center 18%}
+  .skill-card p{min-height:62px}
+  .contact-wrap{gap:24px}
+}
+@media(max-width:420px){
+  .section-heading-row h2,.approach-section .section-heading-row h2{font-size:37px}
+  .approach-card{min-height:178px}
+  .approach-grid:before{top:34px}
+  .skill-brand-row{gap:6px}
+  .skill-brand-row img,.brand-fallback{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .approach-card,.skill-brand-row img,.project-card,.project-image-button img{transition:none!important}
+  .approach-card:hover,.project-card:hover{transform:none!important}
+}
