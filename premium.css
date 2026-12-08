@@ -499,3 +499,67 @@ h2,.hero h1,.project-body h3{text-wrap:balance}
   }
   .hero-bottom{grid-column:1;grid-row:3}
 }
+
+
+/* Authoritative hero placement — cache-busted in index.html */
+@media (min-width:761px){
+  main #main .hero,
+  #main .hero{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    grid-template-areas:"visual copy"!important;
+    align-items:center!important;
+  }
+  #main .hero > .hero-visual{
+    grid-area:visual!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    order:0!important;
+    justify-self:start!important;
+    width:100%!important;
+    max-width:650px!important;
+    margin:0!important;
+  }
+  #main .hero > .hero-copy{
+    grid-area:copy!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    order:0!important;
+    justify-self:end!important;
+    width:100%!important;
+    max-width:570px!important;
+    margin:0!important;
+  }
+}
+@media (min-width:761px) and (max-width:1120px){
+  #main .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important}
+  #main .hero > .hero-visual{width:100%!important;max-width:100%!important}
+  #main .hero > .hero-copy{max-width:100%!important}
+}
+@media (max-width:760px){
+  #main .hero{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"visual" "copy"!important;
+    gap:12px!important;
+  }
+  #main .hero > .hero-visual{
+    grid-area:visual!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    order:0!important;
+    justify-self:center!important;
+    width:100%!important;
+    max-width:610px!important;
+    margin:0 auto!important;
+  }
+  #main .hero > .hero-copy{
+    grid-area:copy!important;
+    grid-column:1!important;
+    grid-row:2!important;
+    order:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+  }
+}
