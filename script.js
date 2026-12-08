@@ -41,6 +41,7 @@
       const range = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
       progress.style.transform = 'scaleX(' + ratio + ')';
+      document.querySelector('.header')?.classList.toggle('is-scrolled', window.scrollY > 8);
       progressFrame = 0;
     });
   };
