@@ -379,3 +379,57 @@ h2,.hero h1,.project-body h3{text-wrap:balance}
   .approach-card,.skill-brand-row img,.project-card,.project-image-button img{transition:none!important}
   .approach-card:hover,.project-card:hover{transform:none!important}
 }
+
+
+/* Professional positioning, PS identity and six-card capability grid */
+.brand-mark{display:flex!important;align-items:center;justify-content:center;gap:0;letter-spacing:-.09em;padding-right:2px}
+.brand-mark .brand-s{position:relative!important;right:auto!important;bottom:auto!important;display:inline-block;color:#f8d65b!important;font-size:.68em!important;line-height:1;letter-spacing:-.08em;transform:translateY(4px)}
+.header .brand-mark{width:48px;height:48px;font-size:24px}
+.footer-main .brand-mark{width:42px;height:42px;font-size:21px}
+.brand-text small{letter-spacing:.025em}
+.hero-role{max-width:590px}
+.hero-description{max-width:590px}
+.profile-label{margin:0 0 7px;color:#2868cf;font:700 9px/1.5 var(--mono);letter-spacing:.13em}
+.profile-objective-label{margin-top:22px}
+.about-content p:not(.profile-label){margin-top:0;line-height:1.9}
+.about-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-details>div{min-width:0;display:grid;gap:5px}
+.about-details>div:nth-child(3){grid-column:1/-1}
+.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.skill-card{min-height:315px;padding:21px 19px}
+.skill-card h3{min-height:42px;margin-top:16px;font-size:16px;line-height:1.32}
+.skill-card p{min-height:61px;font-size:11px;line-height:1.75}
+.skill-brand-row{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;height:30px;min-height:30px;margin-top:15px}
+.skill-brand-row img{flex:none;width:22px;height:22px;object-fit:contain}
+.skill-brand-symbols .material-symbols-rounded{font-size:22px;color:#5275ba}
+.skill-tags{gap:6px;margin-top:13px}
+.skill-tags span{font-size:8px;padding:5px 7px}
+.hero .hero-float{font-size:9px}
+.footer-main .brand-text small{font-size:9px}
+@media(max-width:1120px){
+ .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skill-card{min-height:295px}
+}
+@media(max-width:760px){
+ .header .brand-mark{width:42px;height:42px;font-size:21px}
+ .footer-main .brand-mark{width:35px;height:35px;font-size:18px}
+ .about-details{grid-template-columns:1fr 1fr;gap:13px 17px}
+ .about-details>div:nth-child(3){grid-column:1/-1}
+ .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .skill-card{min-height:310px;padding:16px 13px}
+ .skill-card h3{min-height:44px;font-size:14px}
+ .skill-card p{min-height:75px;font-size:10px}
+ .skill-brand-row{gap:7px}
+ .skill-brand-row img{width:19px;height:19px}
+ .skill-brand-symbols .material-symbols-rounded{font-size:19px}
+ .skill-tags span{font-size:7px;padding:4px 6px}
+}
+@media(max-width:420px){
+ .skills-grid{grid-template-columns:1fr}
+ .skill-card{min-height:0;padding:18px 16px}
+ .skill-card h3{min-height:0}
+ .skill-card p{min-height:0}
+ .skill-tags span{font-size:8px}
+ .about-details{grid-template-columns:1fr}
+ .about-details>div:nth-child(3){grid-column:auto}
+}
