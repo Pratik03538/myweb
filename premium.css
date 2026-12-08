@@ -433,3 +433,69 @@ h2,.hero h1,.project-body h3{text-wrap:balance}
  .about-details{grid-template-columns:1fr}
  .about-details>div:nth-child(3){grid-column:auto}
 }
+
+
+/* Hero layout: portrait first on the left, introduction on the right */
+@media(min-width:761px){
+  .hero{
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    align-items:center;
+    gap:clamp(24px,3.4vw,48px);
+  }
+  .hero-visual{
+    grid-column:1;
+    grid-row:1;
+    order:-1;
+    justify-self:start;
+    align-self:center;
+    width:100%;
+    max-width:650px;
+    margin:0;
+    padding:0;
+  }
+  .hero-copy{
+    grid-column:2;
+    grid-row:1;
+    order:0;
+    justify-self:end;
+    width:100%;
+    max-width:570px;
+    padding:0 0 12px;
+  }
+  .hero-bottom{grid-column:1/-1;grid-row:2}
+}
+@media(min-width:761px) and (max-width:1120px){
+  .hero{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:24px;
+  }
+  .hero-visual{width:100%;max-width:100%;margin:0}
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:clamp(59px,6.7vw,78px)}
+  .hero-description{font-size:13px;line-height:1.8}
+  .hero-role{font-size:13px}
+}
+@media(max-width:760px){
+  .hero{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  .hero-visual{
+    grid-column:1;
+    grid-row:1;
+    order:-1;
+    justify-self:center;
+    width:100%;
+    max-width:610px;
+    margin:0 auto;
+  }
+  .hero-copy{
+    grid-column:1;
+    grid-row:2;
+    order:0;
+    width:100%;
+    max-width:100%;
+    padding:0;
+  }
+  .hero-bottom{grid-column:1;grid-row:3}
+}
