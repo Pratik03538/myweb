@@ -19,7 +19,7 @@ Open <http://127.0.0.1:8000>.
 - Education history
 - Certificate links
 - Email, phone, location, personal website and social profiles
-- Print-friendly résumé page
+- Supplied résumé PDF with direct open and download links
 
 ## Stack
 
@@ -37,7 +37,7 @@ Open <http://127.0.0.1:8000>.
 
 ## Content and artwork notes
 
-Education, experience, certifications, contact details and project descriptions are grounded in the supplied résumé. Project cards link to the matching GitHub repositories. AI/vector visuals are concept artwork, not screenshots of the actual applications.
+Education, experience, certifications and contact details follow the supplied résumé. The education list includes only the five qualifications present in that file. Technical project summaries are cross-checked against the linked repositories. AI/vector visuals are concept artwork, not screenshots of the actual applications.
 
 Review personal contact details before changing repository visibility.
 
@@ -45,9 +45,9 @@ Review personal contact details before changing repository visibility.
 
 - Accessible responsive navigation, scroll reveals and reduced-motion handling
 - Project cards with repository screenshots, keyboard-accessible image previews and expandable technical highlights
-- Résumé page with browser print and direct PDF download
+- `resume.html` redirects to the supplied résumé PDF; the PDF is stored as `assets/Pratik-Sarkate-Resume.pdf`
 - Search/social metadata, canonical URL, Person structured data and sitemap
 
 ## Content accuracy
 
-Project summaries are based on the résumé and the linked public project repositories. The project gallery uses screenshots published in those repository READMEs. No live demo URLs or performance metrics are claimed unless they are independently available and verified.
+Project summaries are limited to features visible in the linked public source code. The BTC project describes its block/transaction APIs, JSON storage, live unconfirmed-transaction feed and heuristic pattern checks; it does not claim trained fraud classification or wallet-level monitoring. The workforce project describes attendance-based wages, advances, expense records and bonus/deduction adjustments; it does not claim overtime calculations. The project gallery distinguishes repository screenshots from concept artwork.
