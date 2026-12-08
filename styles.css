@@ -595,3 +595,75 @@ body{font-size:16px}
 @media(max-width:760px){.hero-visual{width:100%;padding:0;margin-top:8px}.hero-image-frame{height:auto;aspect-ratio:1/1;border-radius:0}}
 @media(max-width:420px){.hero-image-frame{height:auto;aspect-ratio:1/1}}
 @media(prefers-reduced-motion:reduce){.hero-image-frame img,.hero-image-frame:hover img{transition:none;transform:none}}
+
+
+/* --------------------------------------------------------------------------
+   BORDERLESS HERO PNG — preserve full artwork, no card, crop, or circular mask
+   -------------------------------------------------------------------------- */
+.hero-visual {
+  width: min(116%, 740px);
+  padding: 0;
+  margin-right: -18px;
+}
+
+.hero-image-frame {
+  display: block;
+  position: relative;
+  height: auto !important;
+  min-height: 0;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.hero-image-frame::after {
+  display: none !important;
+  content: none !important;
+}
+
+.hero-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 660px;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+
+.visual-decoration {
+  display: none !important;
+}
+
+@media (max-width: 1050px) {
+  .hero-visual {
+    width: 100%;
+    margin-right: 0;
+    padding: 0;
+  }
+
+  .hero-image-frame img {
+    max-height: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-visual {
+    width: 100%;
+    margin-top: 22px;
+    padding: 0;
+  }
+
+  .hero-image-frame {
+    height: auto !important;
+  }
+
+  .hero-image-frame img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+}
